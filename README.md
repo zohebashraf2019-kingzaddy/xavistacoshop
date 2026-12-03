@@ -1,6 +1,6 @@
 # Xavi's Taco Shop: Website
 
-Authentic Mexican taco catering, Reno, NV · Instagram [@xavistacoshop](https://www.instagram.com/xavistacoshop/)
+Authentic Mexican taco catering, Reno, NV · Instagram [@xavistacoshop](https://www.instagram.com/xavistacoshop/) · TikTok [@xavis.taco.shop](https://www.tiktok.com/@xavis.taco.shop)
 
 Static site (HTML/CSS/JS, no build step). Deploy on Vercel: import the repo, framework preset **Other**, no build command, output directory `/`.
 

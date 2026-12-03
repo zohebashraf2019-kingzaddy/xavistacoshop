@@ -257,6 +257,7 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 6px; }
 .tile__play:hover { transform: scale(1.1); }
 .tile figcaption { position: absolute; left: .8rem; bottom: .8rem; background: rgba(20,18,16,.8); padding: .25rem .7rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
 .gallery__more { text-align: center; margin-top: 2.5rem; color: var(--muted); }
+.social-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: .8rem; }
 
 /* ---------- Pricing ---------- */
 .pricing { background: var(--char); }
