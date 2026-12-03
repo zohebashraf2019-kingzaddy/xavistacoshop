@@ -23,6 +23,13 @@
     document.body.style.overflow = "";
   }));
 
+  // Logo / any "#top" link scrolls smoothly back to the top
+  $$('a[href="#top"]').forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    history.replaceState(null, "", location.pathname + location.search);
+  }));
+
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
