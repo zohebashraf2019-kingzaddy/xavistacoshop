@@ -19,4 +19,5 @@ If sending fails, the form opens the visitor's email app with everything filled 
 ## Easy updates
 - **Pricing:** search `PRICING:` in `index.html` and replace "Coming soon" in each plan.
 - **Owner bio:** search `BIO:` in `index.html`.
-- **Gallery:** search `To add more:` in `index.html`. Copy a `<figure>` block, drop the photo in `assets/img/`, and set `data-cat` to `food`, `events`, or `video`.
+- **Gallery:** search `To add more:` in `index.html`. Copy a `<figure>` block, drop the photo in `assets/img/`, and set `data-cat` to `food` or `events`.
+- **Reels:** search `To add a reel:` in `index.html`. Copy an `<article class="reel">` block and put the .mp4 and a poster .jpg in `assets/video/`.

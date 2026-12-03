@@ -111,39 +111,110 @@
     $$(".tile").forEach(t => t.classList.toggle("is-hidden", f !== "all" && t.dataset.cat !== f));
   }));
 
-  // Preview video tiles on hover (desktop)
-  $$(".tile--video").forEach(t => {
-    const v = $("video", t);
-    t.addEventListener("mouseenter", () => { v.preload = "auto"; v.play().catch(() => {}); });
-    t.addEventListener("mouseleave", () => v.pause());
-  });
+  /* ---------- Reels carousel ---------- */
+  const track = $("#reelTrack");
+  const reels = $$(".reel", track);
+  const prevBtn = $("#reelPrev"), nextBtn = $("#reelNext");
+  const dotsWrap = $("#reelDots");
+  reels.forEach(() => dotsWrap.appendChild(document.createElement("span")));
+  const step = () => (reels[0]?.getBoundingClientRect().width || 260) + 16;
+  const updateReelNav = () => {
+    const max = track.scrollWidth - track.clientWidth - 4;
+    prevBtn.disabled = track.scrollLeft <= 4;
+    nextBtn.disabled = track.scrollLeft >= max;
+    const i = Math.round(track.scrollLeft / step());
+    $$("span", dotsWrap).forEach((d, n) => d.classList.toggle("on", n === Math.min(i, reels.length - 1)));
+  };
+  prevBtn.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+  nextBtn.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+  track.addEventListener("scroll", updateReelNav, { passive: true });
+  window.addEventListener("resize", updateReelNav);
+  updateReelNav();
 
-  /* ---------- Lightbox ---------- */
-  const lb = $("#lightbox"), lbMedia = $("#lbMedia"), lbCap = $("#lbCap");
-  const openLB = (html, cap) => {
-    lbMedia.innerHTML = html;
-    lbCap.textContent = cap || "";
+  // Autoplay (muted) reels while they're on screen
+  const reelIO = new IntersectionObserver(entries => entries.forEach(e => {
+    const v = $("video", e.target);
+    if (!v) return;
+    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }), { threshold: 0.6 });
+  reels.forEach(r => reelIO.observe(r));
+
+  // Sound toggle: only one reel plays sound at a time
+  $$(".reel__sound").forEach(btn => btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const v = $("video", btn.closest(".reel"));
+    const turnOn = v.muted;
+    $$(".reel video").forEach(o => { o.muted = true; });
+    $$(".reel__sound").forEach(b => { b.textContent = "🔇"; b.setAttribute("aria-label", "Turn sound on"); });
+    if (turnOn) { v.muted = false; v.play().catch(() => {}); btn.textContent = "🔊"; btn.setAttribute("aria-label", "Turn sound off"); }
+  }));
+
+  /* ---------- Lightbox (with next / previous) ---------- */
+  const lb = $("#lightbox"), lbMedia = $("#lbMedia"), lbCap = $("#lbCap"), lbCount = $("#lbCount");
+  let items = [], idx = 0;
+  const esc = t => (t || "").replace(/"/g, "&quot;");
+  const show = () => {
+    const it = items[idx];
+    lbMedia.innerHTML = it.type === "video"
+      ? `<video src="${it.src}" controls autoplay playsinline></video>`
+      : `<img src="${it.src}" alt="${esc(it.alt)}">`;
+    lbCap.textContent = it.caption || "";
+    lbCount.textContent = `${idx + 1} / ${items.length}`;
+    lb.classList.toggle("single", items.length < 2);
+  };
+  const openLB = (list, start) => {
+    items = list; idx = start;
+    $$(".reel video").forEach(v => v.pause());
+    show();
     lb.classList.add("is-open"); lb.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = "hidden"; document.body.classList.add("lb-open");
     $("#lbClose").focus();
   };
+  const go = d => { if (items.length < 2) return; idx = (idx + d + items.length) % items.length; show(); };
   const closeLB = () => {
     lb.classList.remove("is-open"); lb.setAttribute("aria-hidden", "true");
-    lbMedia.innerHTML = ""; document.body.style.overflow = "";
+    lbMedia.innerHTML = ""; document.body.style.overflow = ""; document.body.classList.remove("lb-open");
+    updateReelNav(); reels.forEach(r => { reelIO.unobserve(r); reelIO.observe(r); });
   };
+  const imgItem = el => ({ type: "img", src: el.dataset.lightbox, alt: el.getAttribute("alt"), caption: el.dataset.caption });
+
   document.addEventListener("click", e => {
-    const img = e.target.closest("[data-lightbox]");
-    if (img) {
-      const alt = img.getAttribute("alt") || "";
-      openLB(`<img src="${img.dataset.lightbox}" alt="${alt.replace(/"/g, "&quot;")}">`, img.dataset.caption);
+    // Gallery photo: browse all visible photos
+    const tileImg = e.target.closest("#masonry [data-lightbox]");
+    if (tileImg) {
+      const list = $$("#masonry .tile:not(.is-hidden) [data-lightbox]");
+      openLB(list.map(imgItem), list.indexOf(tileImg));
       return;
     }
-    const vid = e.target.closest(".tile__play");
-    if (vid) openLB(`<video src="${vid.dataset.video}" controls autoplay playsinline></video>`, vid.dataset.caption);
+    // Reel: browse all reels
+    const reel = e.target.closest(".reel:not(.reel--more)");
+    if (reel) {
+      const vids = reels.filter(r => $("video", r));
+      openLB(vids.map(r => ({ type: "video", src: $("video", r).getAttribute("src"), caption: r.dataset.caption })), vids.indexOf(reel));
+      return;
+    }
+    // Anything else (certificate, flyer): single item
+    const one = e.target.closest("[data-lightbox]");
+    if (one) openLB([imgItem(one)], 0);
   });
+  $("#lbPrev").addEventListener("click", () => go(-1));
+  $("#lbNext").addEventListener("click", () => go(1));
   $("#lbClose").addEventListener("click", closeLB);
   lb.addEventListener("click", e => { if (e.target === lb) closeLB(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && lb.classList.contains("is-open")) closeLB(); });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("is-open")) return;
+    if (e.key === "Escape") closeLB();
+    if (e.key === "ArrowRight") go(1);
+    if (e.key === "ArrowLeft") go(-1);
+  });
+  // Swipe on phones
+  let sx = null;
+  lbMedia.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  lbMedia.addEventListener("touchend", e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  });
 
   /* ---------- Referral share ---------- */
   $("#shareBtn").addEventListener("click", async () => {

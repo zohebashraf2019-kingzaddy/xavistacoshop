@@ -303,18 +303,12 @@
         <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
         <button class="filter" data-filter="food" role="tab" aria-selected="false">Food</button>
         <button class="filter" data-filter="events" role="tab" aria-selected="false">Events</button>
-        <button class="filter" data-filter="video" role="tab" aria-selected="false">Videos</button>
       </div>
 
-      <!-- To add more: copy a <figure> block, set data-cat to food / events / video -->
+      <!-- To add more photos: copy a <figure> block, put the photo in assets/img/, set data-cat to food or events -->
       <div class="masonry" id="masonry">
         <figure class="tile" data-cat="food">
           <img src="assets/img/taco-plate.jpg" alt="Street tacos with pickled onions, cilantro, radish and lime" loading="lazy" data-lightbox="assets/img/taco-plate.jpg" data-caption="Made fresh. Made with love. Made for your event." />
-        </figure>
-        <figure class="tile tile--video" data-cat="video">
-          <video src="assets/video/birthday-jaime.mp4" poster="assets/video/birthday-jaime.jpg" muted loop playsinline preload="none"></video>
-          <button class="tile__play" data-video="assets/video/birthday-jaime.mp4" data-caption="Thank you Jaime for trusting Xavi's to cater your daughter's 3rd birthday!" aria-label="Play birthday catering video">▶</button>
-          <figcaption>3rd birthday party</figcaption>
         </figure>
         <figure class="tile" data-cat="events">
           <img src="assets/img/honda-grill.jpg" alt="Xavi's taco cart set up outside Honda dealership" loading="lazy" data-lightbox="assets/img/honda-grill.jpg" data-caption="Another great event for the books, Honda dealership." />
@@ -325,14 +319,48 @@
         <figure class="tile" data-cat="events">
           <img src="assets/img/chef-menu-board.jpg" alt="Victor cooking next to the Xavi's tacos menu board" loading="lazy" data-lightbox="assets/img/chef-menu-board.jpg" data-caption="Pork, beef, chicken, green & red salsa, and all the fixings." />
         </figure>
-        <figure class="tile tile--video" data-cat="video">
-          <video src="assets/video/birthday-leo.mp4" poster="assets/video/birthday-leo.jpg" muted loop playsinline preload="none"></video>
-          <button class="tile__play" data-video="assets/video/birthday-leo.mp4" data-caption="Happy birthday Leo! Good people. Good food. Good vibes." aria-label="Play Leo's birthday video">▶</button>
-          <figcaption>Leo's birthday</figcaption>
-        </figure>
         <figure class="tile" data-cat="events">
           <img src="assets/img/honda-event.jpg" alt="Honda dealership storefront in Reno where Xavi's catered" loading="lazy" data-lightbox="assets/img/honda-event.jpg" data-caption="Catering at the Honda dealership." />
         </figure>
+      </div>
+
+      <!-- ===== REELS ===== -->
+      <div class="reels reveal" id="reels">
+        <div class="reels__head">
+          <div>
+            <p class="kicker">Watch</p>
+            <h3 class="reels__title">Reels</h3>
+          </div>
+          <div class="reels__nav">
+            <button type="button" class="arrow" id="reelPrev" aria-label="Previous reel">‹</button>
+            <button type="button" class="arrow" id="reelNext" aria-label="Next reel">›</button>
+          </div>
+        </div>
+
+        <!-- To add a reel: copy an <article class="reel"> block, put the .mp4 + poster .jpg in assets/video/ -->
+        <div class="reels__track" id="reelTrack">
+          <article class="reel" data-caption="Thank you Jaime for trusting Xavi's to cater your daughter's 3rd birthday!">
+            <video src="assets/video/birthday-jaime.mp4" poster="assets/video/birthday-jaime.jpg" muted loop playsinline preload="metadata"></video>
+            <button type="button" class="reel__sound" aria-label="Turn sound on">🔇</button>
+            <div class="reel__cap"><strong>3rd Birthday Party</strong><span>Tacos for the whole crew 🎂</span></div>
+          </article>
+          <article class="reel" data-caption="Happy birthday Leo! Good people. Good food. Good vibes.">
+            <video src="assets/video/birthday-leo.mp4" poster="assets/video/birthday-leo.jpg" muted loop playsinline preload="metadata"></video>
+            <button type="button" class="reel__sound" aria-label="Turn sound on">🔇</button>
+            <div class="reel__cap"><strong>Happy Birthday Leo</strong><span>Good people. Good food. Good vibes.</span></div>
+          </article>
+          <a class="reel reel--more" href="https://www.tiktok.com/@xavis.taco.shop" target="_blank" rel="noopener">
+            <span class="reel--more__icon">▶</span>
+            <strong>More reels</strong>
+            <span>Watch us on TikTok<br />@xavis.taco.shop</span>
+          </a>
+          <a class="reel reel--more reel--ig" href="https://www.instagram.com/xavistacoshop/" target="_blank" rel="noopener">
+            <span class="reel--more__icon">📸</span>
+            <strong>Follow along</strong>
+            <span>Instagram<br />@xavistacoshop</span>
+          </a>
+        </div>
+        <div class="reels__dots" id="reelDots" aria-hidden="true"></div>
       </div>
 
       <div class="gallery__more reveal">
@@ -547,8 +575,10 @@
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Media viewer">
     <button class="lightbox__close" id="lbClose" aria-label="Close">×</button>
+    <button class="lightbox__arrow lightbox__arrow--prev" id="lbPrev" aria-label="Previous">‹</button>
     <div class="lightbox__media" id="lbMedia"></div>
-    <p class="lightbox__cap" id="lbCap"></p>
+    <button class="lightbox__arrow lightbox__arrow--next" id="lbNext" aria-label="Next">›</button>
+    <p class="lightbox__cap"><span id="lbCap"></span><small id="lbCount"></small></p>
   </div>
 
   <script src="script.js"></script>
