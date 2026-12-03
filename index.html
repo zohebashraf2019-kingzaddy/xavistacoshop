@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xavi's Taco Shop | Authentic Mexican Taco Catering in Reno, NV</title>
+  <meta name="description" content="Xavi's Taco Shop brings authentic Mexican street tacos, grilled live on the plancha, to birthdays, corporate events, and private parties across Reno, Sparks & Northern Nevada. ServSafe certified. Book your event today." />
+  <meta name="theme-color" content="#141210" />
+  <link rel="icon" type="image/png" href="assets/img/logo-256.png" />
+  <link rel="apple-touch-icon" href="assets/img/logo-256.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Xavi's Taco Shop | Taco Catering in Reno, NV" />
+  <meta property="og:description" content="Good people. Good food. Good vibes. Authentic street tacos grilled live at your event." />
+  <meta property="og:image" content="assets/img/taco-plate.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Permanent+Marker&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FoodEstablishment",
+    "name": "Xavi's Taco Shop",
+    "description": "Authentic Mexican taco catering for events in Reno, Nevada.",
+    "servesCuisine": "Mexican",
+    "image": "assets/img/taco-plate.jpg",
+    "logo": "assets/img/logo.png",
+    "email": "xavistacoshop@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Reno", "addressRegion": "NV", "addressCountry": "US" },
+    "areaServed": ["Reno", "Sparks", "Northern Nevada"],
+    "founder": { "@type": "Person", "name": "Victor Rodriguez" },
+    "sameAs": ["https://www.instagram.com/xavistacoshop/"]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a href="#top" class="nav__brand" aria-label="Xavi's Taco Shop home">
+        <img src="assets/img/logo-256.png" alt="Xavi's Taco Shop logo" width="56" height="52" />
+        <span>Xavi's <em>Taco Shop</em></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Main">
+        <a href="#builder">Taco Bar</a>
+        <a href="#events">Events</a>
+        <a href="#about">Meet Xavi's</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#referral">Referrals</a>
+        <a href="#book" class="btn btn--red btn--sm">Book Your Event</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <video class="hero__video" autoplay muted loop playsinline poster="assets/video/birthday-jaime.jpg">
+      <source src="assets/video/hero-loop.mp4" type="video/mp4" />
+    </video>
+    <div class="hero__shade"></div>
+
+    <div class="hero__content container">
+      <div class="hero__text reveal">
+        <p class="kicker"><span class="dot"></span> Taco catering · Reno, Nevada</p>
+        <h1>Street tacos,<br /><span class="hl">grilled live</span><br />at your event.</h1>
+        <p class="script">Good people. Good food. Good vibes.</p>
+        <p class="hero__sub">We roll the plancha up to your party, fire up the pork, beef, and chicken, and serve fresh, authentic Mexican tacos straight to your guests. Birthdays, corporate events, family gatherings: we've got the tacos covered.</p>
+        <div class="hero__cta">
+          <a href="#book" class="btn btn--red">Book Xavi's</a>
+          <a href="#builder" class="btn btn--ghost">Build your taco bar →</a>
+        </div>
+        <ul class="hero__badges">
+          <li><span class="ico">✔</span> ServSafe® certified owner</li>
+          <li><span class="ico">🔥</span> Cooked on-site, made fresh</li>
+          <li><span class="ico">📍</span> Reno · Sparks · NNV</li>
+        </ul>
+      </div>
+
+      <div class="hero__stamp reveal" aria-hidden="true">
+        <img src="assets/img/logo.png" alt="" />
+      </div>
+    </div>
+
+    <svg class="mountains" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120 L0 80 L120 40 L190 70 L300 10 L380 60 L470 30 L560 75 L660 20 L760 65 L840 35 L950 80 L1040 25 L1130 70 L1220 40 L1330 75 L1440 45 L1440 120 Z" />
+    </svg>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>Birthdays</span><span>★</span><span>Corporate Events</span><span>★</span><span>Family Gatherings</span><span>★</span><span>Private Celebrations</span><span>★</span><span>Grand Openings</span><span>★</span><span>Backyard Parties</span><span>★</span>
+      <span>Birthdays</span><span>★</span><span>Corporate Events</span><span>★</span><span>Family Gatherings</span><span>★</span><span>Private Celebrations</span><span>★</span><span>Grand Openings</span><span>★</span><span>Backyard Parties</span><span>★</span>
+    </div>
+  </div>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section steps">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="kicker">How it works</p>
+        <h2>Three steps to a <span class="hl">taco party</span></h2>
+      </div>
+      <ol class="steps__grid">
+        <li class="step reveal">
+          <span class="step__num">01</span>
+          <h3>Pick your date</h3>
+          <p>Tell us when, where, and about how many guests are coming.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num">02</span>
+          <h3>Build your taco bar</h3>
+          <p>Choose your meats, salsas, and toppings. We'll send your quote.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num">03</span>
+          <h3>We fire up the plancha</h3>
+          <p>We show up, set up, and cook fresh on-site. You enjoy the party.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ TACO BAR BUILDER ============ -->
+  <section class="section builder" id="builder">
+    <div class="container builder__wrap">
+      <div class="builder__board reveal">
+        <div class="board">
+          <div class="board__head">
+            <p class="kicker kicker--dark">Interactive menu</p>
+            <h2 class="board__title">Build Your Taco Bar</h2>
+            <p class="board__hint">Tap to choose what you'd like at your event. Your picks go straight onto the booking form.</p>
+          </div>
+
+          <div class="board__group">
+            <h3>Event type</h3>
+            <div class="chips chips--single" data-group="event">
+              <button type="button" class="chip" data-value="Birthday Party">🎂 Birthday</button>
+              <button type="button" class="chip" data-value="Corporate Event">🏢 Corporate</button>
+              <button type="button" class="chip" data-value="Family Gathering">👨‍👩‍👧 Family</button>
+              <button type="button" class="chip" data-value="Wedding / Quinceañera">💍 Wedding / Quince</button>
+              <button type="button" class="chip" data-value="Private Celebration">🎉 Private party</button>
+            </div>
+          </div>
+
+          <div class="board__group">
+            <h3>Carnes <small>(meats)</small></h3>
+            <div class="chips" data-group="meats">
+              <button type="button" class="chip chip--food" data-value="Pork">🐖 Pork</button>
+              <button type="button" class="chip chip--food" data-value="Beef">🐄 Beef</button>
+              <button type="button" class="chip chip--food" data-value="Chicken">🐓 Chicken</button>
+            </div>
+          </div>
+
+          <div class="board__group">
+            <h3>Salsas</h3>
+            <div class="chips" data-group="salsas">
+              <button type="button" class="chip chip--green" data-value="Salsa Verde">🟢 Green</button>
+              <button type="button" class="chip chip--red" data-value="Salsa Roja">🔴 Red</button>
+            </div>
+          </div>
+
+          <div class="board__group">
+            <h3>Toppings &amp; grilled veggies</h3>
+            <div class="chips" data-group="veggies">
+              <button type="button" class="chip" data-value="Cilantro">Cilantro</button>
+              <button type="button" class="chip" data-value="Onion">Onion</button>
+              <button type="button" class="chip" data-value="Radish">Radish</button>
+              <button type="button" class="chip" data-value="Limes">Limes</button>
+              <button type="button" class="chip" data-value="Grilled Onion">Grilled onion</button>
+              <button type="button" class="chip" data-value="Grilled Jalapeños">Grilled jalapeños</button>
+              <button type="button" class="chip" data-value="Grilled Cactus">Grilled cactus (nopales)</button>
+            </div>
+          </div>
+
+          <div class="board__group">
+            <h3>How many guests? <output id="guestOut">50</output></h3>
+            <input type="range" id="guestRange" min="10" max="300" step="5" value="50" aria-label="Estimated guest count" />
+            <div class="range__labels"><span>10</span><span>150</span><span>300+</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order ticket -->
+      <aside class="ticket reveal" aria-live="polite">
+        <div class="ticket__top">
+          <img src="assets/img/logo-256.png" alt="" width="64" height="60" />
+          <div>
+            <p class="ticket__label">Comanda #<span id="ticketNo">0001</span></p>
+            <p class="ticket__title">Your Taco Bar</p>
+          </div>
+        </div>
+        <dl class="ticket__lines">
+          <div><dt>Event</dt><dd id="tEvent">Choose one</dd></div>
+          <div><dt>Carnes</dt><dd id="tMeats">Choose one or more</dd></div>
+          <div><dt>Salsas</dt><dd id="tSalsas">Choose one or more</dd></div>
+          <div><dt>Toppings</dt><dd id="tVeggies">Choose one or more</dd></div>
+          <div><dt>Guests</dt><dd id="tGuests">~50</dd></div>
+        </dl>
+        <div class="ticket__total">
+          <span>Estimate</span>
+          <span class="ticket__soon">Quote sent after you book</span>
+        </div>
+        <p class="ticket__note">Freshly grilled on-site · Corn tortillas · Set-up &amp; serving included</p>
+        <a href="#book" class="btn btn--red btn--block" id="sendTicket">Send this to Xavi's →</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ EVENTS ============ -->
+  <section class="section events" id="events">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="kicker">We cater</p>
+        <h2>Any event that needs <span class="hl">tacos</span></h2>
+        <p class="section__lead">From your kid's birthday in the backyard to a full company event in a parking lot, we bring the grill, the crew, and the flavor.</p>
+      </div>
+      <div class="events__grid">
+        <article class="event-card reveal">
+          <img src="assets/img/taco-plate.jpg" alt="Plate of street tacos with pickled onion, radish, lime and grilled jalapeño at a backyard party" loading="lazy" />
+          <div class="event-card__body">
+            <h3>Birthdays &amp; Parties</h3>
+            <p>First birthdays, 30ths, graduations. Your guests line up and we serve them hot off the plancha.</p>
+          </div>
+        </article>
+        <article class="event-card reveal">
+          <img src="assets/img/honda-grill.jpg" alt="Xavi's taco cart grilling outside a Honda dealership event" loading="lazy" />
+          <div class="event-card__body">
+            <h3>Corporate &amp; Business</h3>
+            <p>Customer appreciation days, grand openings, team lunches. We've fed dealership crowds and we can feed yours.</p>
+          </div>
+        </article>
+        <article class="event-card reveal">
+          <img src="assets/img/chef-menu-board.jpg" alt="Chef Victor grilling meat next to the Xavi's tacos menu board" loading="lazy" />
+          <div class="event-card__body">
+            <h3>Family &amp; Private</h3>
+            <p>Reunions, baptisms, quinceañeras, holiday get-togethers. Authentic Mexican food made the way family makes it.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT / OWNER ============ -->
+  <section class="section about" id="about">
+    <div class="papel papel--top papel--light" aria-hidden="true"></div>
+    <div class="container about__wrap">
+      <div class="about__photo reveal">
+        <img src="assets/img/chef-menu-board.jpg" alt="Owner and chef Victor Rodriguez cooking at a Xavi's Taco Shop event" loading="lazy" />
+        <div class="about__tag">
+          <span class="script">Victor Rodriguez</span>
+          <small>Owner &amp; Taquero</small>
+        </div>
+      </div>
+      <div class="about__text reveal">
+        <p class="kicker kicker--dark">Meet the owner</p>
+        <h2>Family recipes, <span class="hl hl--red">certified</span> kitchen.</h2>
+        <!-- BIO: update with Victor's own story when ready -->
+        <p class="lead">Xavi's Taco Shop is a family-owned taco catering business in Reno, Nevada, run by owner and chef <strong>Victor Rodriguez</strong>.</p>
+        <p>Victor grew up around the flavors of real Mexican street food: meat seasoned and seared on a hot plancha, tortillas warmed on the grill, salsas made fresh, and everyone gathered around the table. Xavi's Taco Shop brings that same experience to your event, cooked live in front of your guests.</p>
+        <p>Every event gets the same care: fresh ingredients, a clean and professional setup, and a crew that treats your guests like family.</p>
+
+        <div class="cert">
+          <div class="cert__badge" aria-hidden="true">
+            <span>ServSafe®</span>
+            <small>Certified</small>
+          </div>
+          <div class="cert__info">
+            <h3>ServSafe® Certified Food Protection Manager</h3>
+            <p>Victor holds the ServSafe Food Protection Manager Certification (ANSI/ANAB accredited), valid through <strong>August 2031</strong>. Your food is prepared to professional food-safety standards.</p>
+            <button type="button" class="link-btn" data-lightbox="assets/img/servsafe-certificate.jpg" data-caption="ServSafe® Food Protection Manager Certification: Victor Rodriguez">View certificate →</button>
+          </div>
+        </div>
+
+        <ul class="values">
+          <li><strong>Authentic</strong><span>Real Mexican flavor</span></li>
+          <li><strong>Fresh</strong><span>Grilled on-site</span></li>
+          <li><strong>Certified</strong><span>Food-safe kitchen</span></li>
+          <li><strong>Local</strong><span>Reno family business</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery" id="gallery">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="kicker">Gallery</p>
+        <h2>Fresh off <span class="hl">the plancha</span></h2>
+        <p class="section__lead">A look at recent events. Tap any photo or video to see it full size.</p>
+      </div>
+
+      <div class="gallery__filters" role="tablist" aria-label="Filter gallery">
+        <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter" data-filter="food" role="tab" aria-selected="false">Food</button>
+        <button class="filter" data-filter="events" role="tab" aria-selected="false">Events</button>
+        <button class="filter" data-filter="video" role="tab" aria-selected="false">Videos</button>
+      </div>
+
+      <!-- To add more: copy a <figure> block, set data-cat to food / events / video -->
+      <div class="masonry" id="masonry">
+        <figure class="tile" data-cat="food">
+          <img src="assets/img/taco-plate.jpg" alt="Street tacos with pickled onions, cilantro, radish and lime" loading="lazy" data-lightbox="assets/img/taco-plate.jpg" data-caption="Made fresh. Made with love. Made for your event." />
+        </figure>
+        <figure class="tile tile--video" data-cat="video">
+          <video src="assets/video/birthday-jaime.mp4" poster="assets/video/birthday-jaime.jpg" muted loop playsinline preload="none"></video>
+          <button class="tile__play" data-video="assets/video/birthday-jaime.mp4" data-caption="Thank you Jaime for trusting Xavi's to cater your daughter's 3rd birthday!" aria-label="Play birthday catering video">▶</button>
+          <figcaption>3rd birthday party</figcaption>
+        </figure>
+        <figure class="tile" data-cat="events">
+          <img src="assets/img/honda-grill.jpg" alt="Xavi's taco cart set up outside Honda dealership" loading="lazy" data-lightbox="assets/img/honda-grill.jpg" data-caption="Another great event for the books, Honda dealership." />
+        </figure>
+        <figure class="tile" data-cat="food">
+          <img src="assets/img/grill-closeup.jpg" alt="Seasoned chicken sizzling on the plancha" loading="lazy" data-lightbox="assets/img/grill-closeup.jpg" data-caption="Sizzling on the plancha." />
+        </figure>
+        <figure class="tile" data-cat="events">
+          <img src="assets/img/chef-menu-board.jpg" alt="Victor cooking next to the Xavi's tacos menu board" loading="lazy" data-lightbox="assets/img/chef-menu-board.jpg" data-caption="Pork, beef, chicken, green & red salsa, and all the fixings." />
+        </figure>
+        <figure class="tile tile--video" data-cat="video">
+          <video src="assets/video/birthday-leo.mp4" poster="assets/video/birthday-leo.jpg" muted loop playsinline preload="none"></video>
+          <button class="tile__play" data-video="assets/video/birthday-leo.mp4" data-caption="Happy birthday Leo! Good people. Good food. Good vibes." aria-label="Play Leo's birthday video">▶</button>
+          <figcaption>Leo's birthday</figcaption>
+        </figure>
+        <figure class="tile" data-cat="events">
+          <img src="assets/img/honda-event.jpg" alt="Honda dealership storefront in Reno where Xavi's catered" loading="lazy" data-lightbox="assets/img/honda-event.jpg" data-caption="Catering at the Honda dealership." />
+        </figure>
+      </div>
+
+      <div class="gallery__more reveal">
+        <p>More photos coming soon. Follow along on Instagram.</p>
+        <a href="https://www.instagram.com/xavistacoshop/" target="_blank" rel="noopener" class="btn btn--ghost">@xavistacoshop</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING (placeholder) ============ -->
+  <section class="section pricing" id="pricing">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="kicker">Packages</p>
+        <h2>Taco bar <span class="hl">packages</span></h2>
+        <p class="section__lead">Full package pricing is coming soon. Request a quote below and we'll get back to you with a price for your event.</p>
+      </div>
+      <!-- PRICING: replace "Coming soon" with real prices when ready -->
+      <div class="pricing__grid">
+        <article class="plan reveal">
+          <h3>La Chica</h3>
+          <p class="plan__for">Small gatherings</p>
+          <p class="plan__price">Coming soon</p>
+          <ul>
+            <li>Choice of meats</li>
+            <li>Green &amp; red salsa</li>
+            <li>Classic toppings</li>
+            <li>On-site grilling</li>
+          </ul>
+          <a href="#book" class="btn btn--ghost btn--block" data-plan="La Chica">Request quote</a>
+        </article>
+        <article class="plan plan--feat reveal">
+          <span class="plan__flag">Most popular</span>
+          <h3>La Fiesta</h3>
+          <p class="plan__for">Birthdays &amp; parties</p>
+          <p class="plan__price">Coming soon</p>
+          <ul>
+            <li>All three meats</li>
+            <li>Green &amp; red salsa</li>
+            <li>Full toppings bar</li>
+            <li>Grilled onion, jalapeño &amp; cactus</li>
+          </ul>
+          <a href="#book" class="btn btn--red btn--block" data-plan="La Fiesta">Request quote</a>
+        </article>
+        <article class="plan reveal">
+          <h3>El Grande</h3>
+          <p class="plan__for">Corporate &amp; large events</p>
+          <p class="plan__price">Coming soon</p>
+          <ul>
+            <li>Built for big crowds</li>
+            <li>Full taco bar</li>
+            <li>Extra serving crew</li>
+            <li>Custom menu options</li>
+          </ul>
+          <a href="#book" class="btn btn--ghost btn--block" data-plan="El Grande">Request quote</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REFERRAL ============ -->
+  <section class="section referral" id="referral">
+    <div class="container referral__wrap">
+      <div class="referral__text reveal">
+        <p class="kicker">Referral program</p>
+        <h2>Refer a friend.<br /><span class="cash">$50 CASH!</span></h2>
+        <p class="lead">Know someone planning a party? Refer a friend, family member, coworker, or business to Xavi's Taco Shop and get <strong>$50 cash for every successful booking</strong>.</p>
+        <ol class="referral__steps">
+          <li><span>1</span><p>Send them our way.</p></li>
+          <li><span>2</span><p>They mention <strong>your name</strong> when booking.</p></li>
+          <li><span>3</span><p>Once their event is done and paid in full, you get <strong>$50</strong>, paid in cash or Zelle.</p></li>
+        </ol>
+        <div class="referral__perks">
+          <span>📅 It's easy</span><span>♾️ Unlimited referrals</span><span>💵 Cash or Zelle</span>
+        </div>
+        <button type="button" class="btn btn--red" id="shareBtn">Share Xavi's with a friend</button>
+        <p class="fine">Reward is paid after the referred event is completed and paid in full. One reward per qualifying new customer booking.</p>
+      </div>
+      <div class="referral__flyer reveal">
+        <img src="assets/img/referral-flyer.jpg" alt="Xavi's Taco Shop referral program flyer: get $50 cash for every successful booking" loading="lazy" data-lightbox="assets/img/referral-flyer.jpg" data-caption="Xavi's Taco Shop Referral Program" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOOKING FORM ============ -->
+  <section class="section book" id="book">
+    <div class="container book__wrap">
+      <div class="book__intro reveal">
+        <p class="kicker">Book your event</p>
+        <h2>Let's get the <span class="hl">grill going</span></h2>
+        <p class="lead">Fill this out and we'll reach out with availability and a quote. The more details you share, the faster we can lock in your date.</p>
+        <ul class="contact-list">
+          <li><span>📸</span><a href="https://www.instagram.com/xavistacoshop/" target="_blank" rel="noopener">@xavistacoshop</a> <small>DMs open</small></li>
+          <li><span>✉️</span><a href="mailto:xavistacoshop@gmail.com">xavistacoshop@gmail.com</a></li>
+          <li><span>📍</span>Reno, Sparks &amp; Northern Nevada</li>
+        </ul>
+        <div class="book__quote">
+          <p class="script">"Good people. Good food. Good vibes."</p>
+        </div>
+      </div>
+
+      <form class="form reveal" id="bookForm" novalidate>
+        <input type="hidden" name="_subject" value="New event booking request: Xavi's Taco Shop website" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="form__row">
+          <label>Full name *<input type="text" name="name" required autocomplete="name" /></label>
+          <label>Phone *<input type="tel" name="phone" required autocomplete="tel" placeholder="(775) 555-0123" /></label>
+        </div>
+        <div class="form__row">
+          <label>Email *<input type="email" name="email" required autocomplete="email" /></label>
+          <label>Event type *
+            <select name="event_type" id="fEvent" required>
+              <option value="">Select…</option>
+              <option>Birthday Party</option>
+              <option>Corporate Event</option>
+              <option>Family Gathering</option>
+              <option>Wedding / Quinceañera</option>
+              <option>Private Celebration</option>
+              <option>Other</option>
+            </select>
+          </label>
+        </div>
+        <div class="form__row form__row--3">
+          <label>Event date *<input type="date" name="event_date" id="fDate" required /></label>
+          <label>Start time<input type="time" name="event_time" /></label>
+          <label>Guests *<input type="number" name="guests" id="fGuests" min="1" required placeholder="50" /></label>
+        </div>
+        <label>Event location / address *<input type="text" name="location" required placeholder="City or full address" /></label>
+        <div class="form__row">
+          <label>Meats<input type="text" name="meats" id="fMeats" placeholder="Pork, Beef, Chicken" /></label>
+          <label>Salsas &amp; toppings<input type="text" name="toppings" id="fToppings" placeholder="Green, Red, Cilantro, Onion…" /></label>
+        </div>
+        <div class="form__row">
+          <label>Package interest
+            <select name="package" id="fPackage">
+              <option value="">Not sure yet</option>
+              <option>La Chica</option>
+              <option>La Fiesta</option>
+              <option>El Grande</option>
+            </select>
+          </label>
+          <label>Referred by <small>(name, for our $50 referral program)</small><input type="text" name="referred_by" placeholder="Who sent you our way?" /></label>
+        </div>
+        <label>Anything else we should know?<textarea name="message" rows="4" placeholder="Venue details, dietary needs, timing, questions…"></textarea></label>
+
+        <button type="submit" class="btn btn--red btn--block btn--lg" id="submitBtn">Send booking request 🌮</button>
+        <p class="form__status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq">
+    <div class="container container--narrow">
+      <div class="section__head reveal">
+        <p class="kicker">FAQ</p>
+        <h2>Good <span class="hl">questions</span></h2>
+      </div>
+      <details class="reveal"><summary>What areas do you cater?</summary><p>We're based in Reno and cater events across Reno, Sparks, and Northern Nevada. Further out? Send us a request and we'll let you know.</p></details>
+      <details class="reveal"><summary>How far in advance should I book?</summary><p>As early as you can. Weekends fill up fast. Send us your date and we'll confirm availability.</p></details>
+      <details class="reveal"><summary>Do you cook on-site?</summary><p>Yes. We bring our plancha and cook everything fresh on-site, right in front of your guests.</p></details>
+      <details class="reveal"><summary>Is your food handled safely?</summary><p>Absolutely. Our owner, Victor Rodriguez, is a ServSafe® Certified Food Protection Manager, and we follow professional food-safety standards at every event.</p></details>
+      <details class="reveal"><summary>How much does it cost?</summary><p>Pricing depends on guest count, menu, and location. Package pricing is coming soon. For now, send a booking request and we'll get you a quote.</p></details>
+      <details class="reveal"><summary>How does the referral program work?</summary><p>Refer someone, have them mention your name when booking, and once their event is completed and paid in full, you get $50 in cash or Zelle. Unlimited referrals.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="papel papel--top" aria-hidden="true"></div>
+    <div class="container footer__wrap">
+      <div class="footer__brand">
+        <img src="assets/img/logo.png" alt="Xavi's Taco Shop" width="150" />
+        <p class="script">Good people. Good food. Good vibes.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#builder">Build your taco bar</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#about">Meet the owner</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#referral">Referral program</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/xavistacoshop/" target="_blank" rel="noopener">Instagram @xavistacoshop</a></li>
+          <li><a href="mailto:xavistacoshop@gmail.com">xavistacoshop@gmail.com</a></li>
+          <li>Reno, Nevada</li>
+        </ul>
+        <a href="#book" class="btn btn--red btn--sm">Book now</a>
+      </div>
+    </div>
+    <div class="footer__bottom container">
+      <p>© <span id="year"></span> Xavi's Taco Shop · Authentic Mexican Food · Reno, NV</p>
+      <p>Website by <a href="https://www.nexoradigital.live" target="_blank" rel="noopener">Nexora Digital</a></p>
+    </div>
+  </footer>
+
+  <!-- Sticky mobile CTA -->
+  <a href="#book" class="mobile-cta">🌮 Book Xavi's</a>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Media viewer">
+    <button class="lightbox__close" id="lbClose" aria-label="Close">×</button>
+    <div class="lightbox__media" id="lbMedia"></div>
+    <p class="lightbox__cap" id="lbCap"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
